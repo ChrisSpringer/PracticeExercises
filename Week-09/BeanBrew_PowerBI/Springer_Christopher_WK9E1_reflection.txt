@@ -1,0 +1,19 @@
+1. Dana asked you to clean the data in Power Query instead of fixing the Excel file by hand. Explain why,
+using the words Applied Steps and Refresh.
+Whenever you make a change to the data in Power Query, it gets saved in the Applied Steps. SO if there is a mistake in how the data was transformed, it can be undone and adjusted. Then when you Refresh the file, any new data receives the same applied steps.
+
+2. In Task 3.3 you replaced comp with 0. What would have happened to items sold and revenue if you had
+removed those rows instead? Which is more honest, and why?
+If you removed those rows, it would have no effect on the revenue, since it is classified as a 0. However it is not an honest way of classifying the data, since it does not take into account that an order was still made, and if could effect the inventory count, 'items sold' count or the popularity of whatever item was comped.
+
+3. In Task 4.2 the OrderID card first showed millions. Why? Why is Count (Distinct) right for orders, when
+Count is not?
+Count adds up the order numbers, and if there are multiple orders with the same orderID, it gets recounted every time. Count(distinct) only adds each orderID once, accounting for any repeated appearances.
+
+4. Why did the months sort Apr, Feb, Jan… in Task 4.3? What does Sort by column do, and why did you
+need the MonthNo column from Task 3.5?
+The months sorted that way, because they are saved as text and therefore sort by column ordered the months alphabetically. When you sort by column by MonthNo however, the months are assigned numerical values so they appear correctly.
+
+5. When you clicked Hot Coffee in Task 4.4, the revenue card changed even though Category is in the
+Products table and LineTotal is in Sales. Explain how, using the word relationship.
+Due to the cross filters of slicers, clicking a data point in one visual, highlights the other visuals. This is because of the relationships in the data. Both Category and StoreName have a relationship with the sales table, so any visual that can access that information, gets updated.
